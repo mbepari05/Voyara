@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyara — Travel Budget & Trip Planner</title>
+  <meta name="description" content="Voyara — the premium travel budget and trip planner. Plan smarter. Travel better." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">✦</span>
+        VOYARA
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#converter">Converter</a></li>
+        <li><a href="#notes">Notes</a></li>
+      </ul>
+      <a href="#dashboard" class="nav-cta">Start Planning</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#features" onclick="closeMobileNav()">Features</a></li>
+      <li><a href="#dashboard" onclick="closeMobileNav()">Dashboard</a></li>
+      <li><a href="#converter" onclick="closeMobileNav()">Converter</a></li>
+      <li><a href="#notes" onclick="closeMobileNav()">Notes</a></li>
+      <li><a href="#dashboard" class="mobile-cta" onclick="closeMobileNav()">Start Planning</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- Animated background orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        Premium Travel Intelligence
+      </div>
+
+      <h1 class="hero-headline reveal">
+        <span class="line">Plan Without</span>
+        <span class="line accent-line">Limits.</span>
+        <span class="line">Travel Without</span>
+        <span class="line accent-line">Worry.</span>
+      </h1>
+
+      <p class="hero-sub reveal">
+        Voyara transforms how you manage travel finances — beautifully tracking every expense,
+        currency, and adventure so you can focus on the journey ahead.
+      </p>
+
+      <div class="hero-actions reveal">
+        <a href="#dashboard" class="btn btn-primary">
+          <span>Launch Planner</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#features" class="btn btn-ghost">Explore Features</a>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Trips</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Free</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Data Shared</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating travel card decoration -->
+    <div class="hero-visual reveal">
+      <div class="float-card card-main glass">
+        <div class="card-header">
+          <span class="card-icon">✈</span>
+          <span class="card-title">Paris, France</span>
+          <span class="card-tag">Active</span>
+        </div>
+        <div class="card-budget-label">Total Budget</div>
+        <div class="card-budget-value">$4,200</div>
+        <div class="card-progress-track">
+          <div class="card-progress-fill" style="width: 62%"></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-spent">$2,604 spent</span>
+          <span class="card-remain">$1,596 left</span>
+        </div>
+      </div>
+      <div class="float-card card-mini glass">
+        <span class="mini-icon">🏨</span>
+        <div>
+          <div class="mini-label">Hotel</div>
+          <div class="mini-val">$1,200</div>
+        </div>
+      </div>
+      <div class="float-card card-mini card-mini-2 glass">
+        <span class="mini-icon">🍽</span>
+        <div>
+          <div class="mini-label">Food</div>
+          <div class="mini-val">$480</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FEATURES SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-label reveal">Why Voyara</div>
+      <h2 class="section-title reveal">Everything you need<br /><span class="text-accent">in one place.</span></h2>
+
+      <div class="features-grid">
+        <div class="feature-card glass reveal">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">📊</span>
+          </div>
+          <h3>Live Budget Tracking</h3>
+          <p>Watch your budget update in real-time as you log expenses. Visual charts and progress bars make it effortless.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">💱</span>
+          </div>
+          <h3>Currency Converter</h3>
+          <p>Instantly convert between USD and EUR without leaving your planner. No app-switching needed.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">📝</span>
+          </div>
+          <h3>Trip Notes</h3>
+          <p>Capture ideas, itineraries, packing lists, and memories. Your personal travel journal, always at hand.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">💾</span>
+          </div>
+          <h3>Offline & Private</h3>
+          <p>All data lives on your device via localStorage. No accounts, no servers, no tracking. Purely yours.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">📱</span>
+          </div>
+          <h3>Mobile First</h3>
+          <p>Designed to be just as stunning on your phone as on desktop. Plan on the go, from anywhere.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon">✦</span>
+          </div>
+          <h3>Premium Aesthetics</h3>
+          <p>A tool you'll actually enjoy using. Crafted with luxury UI principles, smooth animations, and sharp design.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       DASHBOARD SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="dashboard" id="dashboard">
+    <div class="container">
+      <div class="section-label reveal">Trip Planner</div>
+      <h2 class="section-title reveal">Your Dashboard</h2>
+
+      <!-- Trip Setup -->
+      <div class="trip-setup glass reveal">
+        <div class="setup-row">
+          <div class="form-group">
+            <label for="tripName">Destination</label>
+            <input type="text" id="tripName" placeholder="e.g. Tokyo, Japan" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="tripBudget">Total Budget (USD)</label>
+            <input type="number" id="tripBudget" placeholder="e.g. 3500" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="tripDates">Travel Dates</label>
+            <input type="text" id="tripDates" placeholder="e.g. Jul 12 – Jul 24" />
+          </div>
+          <button class="btn btn-primary" onclick="saveTripInfo()">
+            <span>Save Trip</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Budget Overview -->
+      <div class="overview-grid">
+        <div class="overview-card glass reveal" id="cardSpent">
+          <div class="overview-label">Total Spent</div>
+          <div class="overview-value" id="totalSpent">$0</div>
+          <div class="overview-sub" id="spentPercent">0% of budget</div>
+        </div>
+        <div class="overview-card glass reveal" id="cardRemain">
+          <div class="overview-label">Remaining</div>
+          <div class="overview-value green" id="totalRemaining">$0</div>
+          <div class="overview-sub" id="remainPercent">Set your budget above</div>
+        </div>
+        <div class="overview-card glass reveal" id="cardBudget">
+          <div class="overview-label">Total Budget</div>
+          <div class="overview-value blue" id="totalBudget">$0</div>
+          <div class="overview-sub" id="tripNameDisplay">No trip set</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-section glass reveal">
+        <div class="progress-header">
+          <span>Budget Used</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar" style="width:0%"></div>
+        </div>
+        <div class="progress-legend">
+          <span class="legend-item"><span class="legend-dot spent"></span>Spent</span>
+          <span class="legend-item"><span class="legend-dot remain"></span>Remaining</span>
+        </div>
+      </div>
+
+      <!-- Expense Grid -->
+      <div class="expense-grid">
+        <!-- Add Expense -->
+        <div class="expense-adder glass reveal">
+          <h3 class="panel-title">Add Expense</h3>
+          <div class="form-group">
+            <label for="expCategory">Category</label>
+            <select id="expCategory">
+              <option value="hotel">🏨 Hotel</option>
+              <option value="food">🍽 Food</option>
+              <option value="transport">🚌 Transportation</option>
+              <option value="shopping">🛍 Shopping</option>
+              <option value="misc">✦ Miscellaneous</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="expDesc">Description</label>
+            <input type="text" id="expDesc" placeholder="e.g. Airbnb 3 nights" />
+          </div>
+          <div class="form-group">
+            <label for="expAmount">Amount (USD)</label>
+            <input type="number" id="expAmount" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <button class="btn btn-primary full-width" onclick="addExpense()">
+            <span>Add Expense</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-panel glass reveal">
+          <h3 class="panel-title">Expense Breakdown</h3>
+          <div class="chart-container">
+            <canvas id="expenseChart"></canvas>
+            <div class="chart-empty" id="chartEmpty">
+              <span>No expenses yet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Totals -->
+      <div class="category-totals glass reveal">
+        <h3 class="panel-title">By Category</h3>
+        <div class="cat-grid">
+          <div class="cat-item">
+            <span class="cat-icon">🏨</span>
+            <div class="cat-info">
+              <span class="cat-label">Hotel</span>
+              <div class="cat-bar-track"><div class="cat-bar" id="bar-hotel" style="width:0%"></div></div>
+            </div>
+            <span class="cat-val" id="val-hotel">$0</span>
+          </div>
+          <div class="cat-item">
+            <span class="cat-icon">🍽</span>
+            <div class="cat-info">
+              <span class="cat-label">Food</span>
+              <div class="cat-bar-track"><div class="cat-bar" id="bar-food" style="width:0%"></div></div>
+            </div>
+            <span class="cat-val" id="val-food">$0</span>
+          </div>
+          <div class="cat-item">
+            <span class="cat-icon">🚌</span>
+            <div class="cat-info">
+              <span class="cat-label">Transport</span>
+              <div class="cat-bar-track"><div class="cat-bar" id="bar-transport" style="width:0%"></div></div>
+            </div>
+            <span class="cat-val" id="val-transport">$0</span>
+          </div>
+          <div class="cat-item">
+            <span class="cat-icon">🛍</span>
+            <div class="cat-info">
+              <span class="cat-label">Shopping</span>
+              <div class="cat-bar-track"><div class="cat-bar" id="bar-shopping" style="width:0%"></div></div>
+            </div>
+            <span class="cat-val" id="val-shopping">$0</span>
+          </div>
+          <div class="cat-item">
+            <span class="cat-icon">✦</span>
+            <div class="cat-info">
+              <span class="cat-label">Misc</span>
+              <div class="cat-bar-track"><div class="cat-bar" id="bar-misc" style="width:0%"></div></div>
+            </div>
+            <span class="cat-val" id="val-misc">$0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expense Log -->
+      <div class="expense-log glass reveal">
+        <div class="log-header">
+          <h3 class="panel-title">Expense Log</h3>
+          <button class="btn-danger" onclick="clearAllExpenses()">Clear All</button>
+        </div>
+        <div class="log-list" id="expenseList">
+          <div class="log-empty">No expenses added yet. Start by adding one above.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CURRENCY CONVERTER
+  ═══════════════════════════════════════════ -->
+  <section class="converter-section" id="converter">
+    <div class="container">
+      <div class="section-label reveal">Tools</div>
+      <h2 class="section-title reveal">Currency Converter</h2>
+
+      <div class="converter-card glass reveal">
+        <div class="converter-inner">
+          <div class="conv-group">
+            <label>Amount</label>
+            <input type="number" id="convAmount" placeholder="100" min="0" oninput="convert()" />
+          </div>
+          <div class="conv-group conv-select-group">
+            <label>From</label>
+            <select id="convFrom" onchange="convert()">
+              <option value="USD">🇺🇸 USD — Dollar</option>
+              <option value="EUR">🇪🇺 EUR — Euro</option>
+              <option value="GBP">🇬🇧 GBP — Pound</option>
+              <option value="JPY">🇯🇵 JPY — Yen</option>
+              <option value="AUD">🇦🇺 AUD — A$ Dollar</option>
+              <option value="CAD">🇨🇦 CAD — C$ Dollar</option>
+              <option value="CHF">🇨🇭 CHF — Franc</option>
+              <option value="MXN">🇲🇽 MXN — Peso</option>
+            </select>
+          </div>
+
+          <button class="swap-btn" onclick="swapCurrencies()" title="Swap currencies">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 7h12M4 7l3-3M4 7l3 3M16 13H4M16 13l-3-3M16 13l-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="conv-group conv-select-group">
+            <label>To</label>
+            <select id="convTo" onchange="convert()">
+              <option value="EUR">🇪🇺 EUR — Euro</option>
+              <option value="USD">🇺🇸 USD — Dollar</option>
+              <option value="GBP">🇬🇧 GBP — Pound</option>
+              <option value="JPY">🇯🇵 JPY — Yen</option>
+              <option value="AUD">🇦🇺 AUD — A$ Dollar</option>
+              <option value="CAD">🇨🇦 CAD — C$ Dollar</option>
+              <option value="CHF">🇨🇭 CHF — Franc</option>
+              <option value="MXN">🇲🇽 MXN — Peso</option>
+            </select>
+          </div>
+
+          <div class="conv-result">
+            <div class="result-value" id="convResult">—</div>
+            <div class="result-rate" id="convRate">Enter an amount to convert</div>
+          </div>
+        </div>
+
+        <div class="rate-grid">
+          <div class="rate-chip">
+            <span>USD → EUR</span>
+            <span class="rate-val">0.92</span>
+          </div>
+          <div class="rate-chip">
+            <span>USD → GBP</span>
+            <span class="rate-val">0.79</span>
+          </div>
+          <div class="rate-chip">
+            <span>USD → JPY</span>
+            <span class="rate-val">149.5</span>
+          </div>
+          <div class="rate-chip">
+            <span>USD → AUD</span>
+            <span class="rate-val">1.53</span>
+          </div>
+          <div class="rate-chip">
+            <span>USD → CAD</span>
+            <span class="rate-val">1.36</span>
+          </div>
+          <div class="rate-chip">
+            <span>USD → CHF</span>
+            <span class="rate-val">0.89</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TRIP NOTES
+  ═══════════════════════════════════════════ -->
+  <section class="notes-section" id="notes">
+    <div class="container">
+      <div class="section-label reveal">Journal</div>
+      <h2 class="section-title reveal">Trip Notes</h2>
+      <p class="section-sub reveal">Capture ideas, itineraries, must-do's, and memories.</p>
+
+      <div class="notes-layout">
+        <!-- New Note -->
+        <div class="note-composer glass reveal">
+          <input type="text" id="noteTitle" placeholder="Note title..." class="note-title-input" />
+          <textarea id="noteBody" placeholder="Start writing your travel notes...&#10;&#10;Ideas, packing lists, restaurant recommendations, anything." rows="6"></textarea>
+          <button class="btn btn-primary" onclick="addNote()">
+            <span>Save Note</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M13.5 9.5v4h-11v-11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 8l5.5-5.5M11.5 2.5H13.5V4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Notes List -->
+        <div class="notes-list" id="notesList">
+          <div class="notes-empty">Your notes will appear here.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-icon">✦</span>
+          VOYARA
+        </div>
+        <p class="footer-tagline">Plan smarter. Travel better.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>Built with 💙 for travelers everywhere.</span>
+        <span>All data stored locally — your privacy is sacred.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
